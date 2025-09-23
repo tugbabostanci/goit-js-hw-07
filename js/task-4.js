@@ -1,17 +1,19 @@
-const loginForm = document.querySelector('.login-form');
+const formEl = document.querySelector('.login-form');
 
-loginForm.addEventListener('submit', handleSubmit);
+formEl.addEventListener('submit', onFormSubmit);
 
-function handleSubmit = (event) => {
-  event.preventDefault();
-  const form = event.target;
-  const email = form.elements.email.value;
-  const password = form.elements.password.value;
+function onFormSubmit(evt) {
+  evt.preventDefault();
 
-  if (email === '' || password === '') {
-    return console.log('All form fields must be filled in');
-  }
+  const email = evt.currentTarget.elements.email.value.trim();
+  const password = evt.currentTarget.elements.password.value.trim();
 
-  console.log(`Email: ${email}, Password: ${password}`);
-  form.reset();
+  if (!email || !password) return alert('All form fields must be filled in');
+
+  const userData = {
+    email,
+    password,
+  };
+  evt.currentTarget.reset();
+  console.log(userData);
 }
